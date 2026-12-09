@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10152f">
+<title>مأموریت نجات زمین | علوم نهم</title>
+<style>
+:root{--bg:#0c1025;--panel:#171d3b;--text:#f4f6ff;--muted:#b8c1e8;--cyan:#54e4f2;--purple:#9b7cff;--green:#58e0a1;--red:#ff718b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 15% 5%,#29205a 0,transparent 30%),radial-gradient(circle at 90% 35%,#123e5b 0,transparent 28%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(980px,94%);margin:auto;padding:22px 0 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;font-size:25px}
+.pill{border:1px solid #ffffff25;background:#ffffff0d;padding:9px 13px;border-radius:30px;color:var(--muted);font-size:12px}
+.hero,.panel{background:linear-gradient(145deg,#1b2346ee,#131a35f2);border:1px solid #ffffff18;border-radius:24px;box-shadow:0 18px 55px #0005}
+.hero{padding:28px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;overflow:hidden}
+.eyebrow{color:var(--cyan);font-size:13px;font-weight:bold}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.35;margin:10px 0}
+.hero p{color:var(--muted);line-height:2;margin:8px 0 18px}
+.planet{font-size:clamp(100px,20vw,170px);text-align:center;filter:drop-shadow(0 0 25px #54e4f277);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(4deg)}}
+.btn{border:0;border-radius:14px;padding:13px 20px;font-weight:800;color:#10152f;background:linear-gradient(100deg,var(--cyan),#9bf3e0);box-shadow:0 8px 25px #54e4f233;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.secondary{background:#ffffff12;color:var(--text);border:1px solid #ffffff25;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat{padding:15px;background:#ffffff0b;border:1px solid #ffffff12;border-radius:17px;text-align:center}
+.stat strong{display:block;font-size:22px;color:var(--cyan);margin-bottom:5px}
+.stat span{font-size:12px;color:var(--muted)}
+.panel{padding:23px;margin-top:18px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.section-title h2{font-size:19px;margin:0}
+.missions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mission{padding:17px;border:1px solid #ffffff1c;border-radius:17px;background:#ffffff08;text-align:right;color:var(--text);transition:.2s}
+.mission:hover{border-color:var(--cyan);background:#54e4f210;transform:translateY(-2px)}
+.mission .emoji{font-size:27px;display:block;margin-bottom:9px}
+.mission b{display:block;margin-bottom:6px}
+.mission small{color:var(--muted);line-height:1.8}
+.game-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:15px;flex-wrap:wrap}
+.progress{height:9px;background:#ffffff15;border-radius:20px;overflow:hidden;margin:12px 0 20px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width .3s}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap}
+.qmeta span{background:#ffffff10;padding:7px 10px;border-radius:20px;font-size:12px;color:var(--muted)}
+.question{font-size:clamp(18px,3vw,23px);line-height:1.9;margin:16px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.option{border:1px solid #ffffff24;background:#ffffff0a;color:var(--text);padding:15px;border-radius:14px;text-align:right;line-height:1.8;min-height:58px}
+.option:hover:not(:disabled){border-color:var(--cyan);background:#54e4f214}
+.option.correct{border-color:var(--green);background:#58e0a122}
+.option.wrong{border-color:var(--red);background:#ff718b1b}
+.feedback{margin-top:15px;padding:14px;border-radius:14px;line-height:1.9;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#58e0a11a;border:1px solid #58e0a155}
+.feedback.bad{background:#ff718b14;border:1px solid #ff718b55}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.result{text-align:center;padding:20px 5px}
+.result .big{font-size:75px}
+.result h2{font-size:27px}
+.result p{color:var(--muted);line-height:2}
+.hidden{display:none!important}
+.note{color:var(--muted);font-size:12px;line-height:1.9;margin-top:16px}
+footer{text-align:center;color:#8893bd;font-size:11px;margin-top:22px}
+@media(max-width:650px){
+.hero{grid-template-columns:1fr;text-align:center;padding:22px}
+.planet{font-size:105px;grid-row:1}
+.missions{grid-template-columns:1fr}
+.options{grid-template-columns:1fr}
+.stats{gap:7px}
+.stat{padding:12px 5px}
+.panel{padding:17px}
+.brand{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+ <div class="brand">
+  <div class="logo">🧲</div>
+  <div>آزمایشگاه علوم نهم<br>
+  <small style="color:var(--muted);font-weight:400">فصل پنجم: نیرو</small></div>
+ </div>
+ <div class="pill">🚀 نسخه کلاسی · موبایل و کامپیوتر</div>
+</header>
+
+<section id="home">
+ <div class="hero">
+  <div>
+   <div class="eyebrow">طراح و سازنده: محمد رازقی</div>
+   <div class="eyebrow" style="margin-top:8px">یک ماجراجویی علمی آغاز می‌شود</div>
+   <h1>مأموریت نجات زمین</h1>
+   <p>ایستگاه فضایی دچار مشکل شده! برای نجات آن باید دانش خودت از نیرو، شتاب، قوانین نیوتون و اصطکاک را به کار بگیری. آماده‌ای دانشمند؟</p>
+   <button class="btn" onclick="startAll()">شروع مأموریت 🚀</button>
+  </div>
+  <div class="planet">🌍</div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><strong>۴</strong><span>منطقه مأموریت</span></div>
+  <div class="stat"><strong>۱۶</strong><span>چالش آموزشی</span></div>
+  <div class="stat"><strong>۱۰۰</strong><span>امتیاز کامل</span></div>
+ </div>
+
+ <div class="panel">
+  <div class="section-title">
+   <h2>🛰️ انتخاب منطقه مأموریت</h2>
+   <span class="pill">هر مرحله را جداگانه بازی کن</span>
+  </div>
+  <div class="missions">
+   <button class="mission" onclick="startMission(0)">
+    <span class="emoji">🧲</span>
+    <b>منطقه ۱: ایستگاه نیرو</b>
+    <small>انواع نیرو، اثر نیرو و نیروهای متوازن</small>
+   </button>
+   <button class="mission" onclick="startMission(1)">
+    <span class="emoji">🚀</span>
+    <b>منطقه ۲: پرواز فضایی</b>
+    <small>نیروی خالص، حرکت و شتاب</small>
+   </button>
+   <button class="mission" onclick="startMission(2)">
+    <span class="emoji">🪐</span>
+    <b>منطقه ۳: سیاره نیوتون</b>
+    <small>قانون دوم و سوم، جرم و وزن</small>
+   </button>
+   <button class="mission" onclick="startMission(3)">
+    <span class="emoji">🛞</span>
+    <b>منطقه ۴: مسیر اصطکاک</b>
+    <small>اصطکاک ایستایی، جنبشی و عوامل آن</small>
+   </button>
+  </div>
+  <p class="note">راهنما: برای هر پاسخ درست ۵ امتیاز می‌گیری. بعد از هر پاسخ، توضیح علمی را بخوان.</p>
+ </div>
+</section>
+
+<section id="play" class="panel hidden">
+ <div class="game-top">
+  <div class="qmeta">
+   <span id="missionName">منطقه</span>
+   <span id="qCount">سؤال ۱ از ۴</span>
+  </div>
+  <div class="qmeta">
+   <span>⭐ امتیاز: <b id="score">۰</b></span>
+   <span>درست: <b id="right">۰</b></span>
+  </div>
+ </div>
+ <div class="progress"><div id="bar"></div></div>
+ <div class="eyebrow" id="topic">چالش علمی</div>
+ <div class="question" id="question"></div>
+ <div class="options" id="options"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="actions">
+  <button class="btn secondary" onclick="goHome()">خروج از مرحله</button>
+  <button class="btn" id="next" onclick="nextQuestion()" disabled>سؤال بعدی ←</button>
+ </div>
+</section>
+
+<section id="finish" class="panel hidden">
+ <div class="result">
+  <div class="big" id="medal">🏆</div>
+  <div class="eyebrow">گزارش پایان مأموریت</div>
+  <h2 id="resultTitle">آفرین دانشمند!</h2>
+  <p id="resultText"></p>
+  <div class="stats">
+   <div class="stat"><strong id="finalScore">۰</strong><span>امتیاز</span></div>
+   <div class="stat"><strong id="finalRight">۰</strong><span>پاسخ درست</span></div>
+   <div class="stat"><strong id="finalTotal">۴</strong><span>تعداد سؤال</span></div>
+  </div>
+  <button class="btn" onclick="goHome()">بازگشت به آزمایشگاه</button>
+  <button class="btn secondary" onclick="retry()">تلاش دوباره</button>
+ </div>
+</section>
+
+<footer>ساخته‌شده برای یادگیری تعاملی علوم تجربی پایه نهم · طراح: محمد رازقی</footer>
+</div>
+
+<script>
+const missions=[
+{name:"🧲 منطقه ۱: ایستگاه نیرو",questions:[
+{topic:"مفهوم نیرو",q:"کدام گزینه تعریف درست‌تری از نیرو است؟",a:["اثر متقابل بین دو جسم","ویژگی یک جسم به‌تنهایی","مقدار فضای اشغال‌شده","سرعت حرکت جسم"],c:0,e:"نیرو اثر متقابل بین دو جسم است؛ برای ایجاد نیرو دست‌کم دو جسم در تعامل‌اند."},
+{topic:"انواع نیرو",q:"نیرویی که بدون تماس مستقیم دو جسم وارد می‌شود، چه نام دارد؟",a:["نیروی تماسی","نیروی غیرتماسی","نیروی اصطکاک","نیروی کشسانی"],c:1,e:"گرانش و نیروی مغناطیسی نمونه‌هایی از نیروهای غیرتماسی هستند."},
+{topic:"اثر نیرو",q:"کدام مورد می‌تواند از اثرهای وارد شدن نیرو به یک جسم باشد؟",a:["تغییر جهت حرکت","تغییر سرعت","تغییر شکل","هر سه مورد"],c:3,e:"نیرو می‌تواند جسم را به حرکت درآورد، متوقف کند، سرعت یا جهت حرکتش را تغییر دهد یا شکل آن را عوض کند."},
+{topic:"نیروهای متوازن",q:"اگر برآیند نیروهای وارد بر جسم صفر باشد، نیروها چه وضعیتی دارند؟",a:["نامتوازن‌اند","متوازن‌اند","حتماً جسم تندتر می‌شود","جرم جسم صفر می‌شود"],c:1,e:"در نیروهای متوازن، برآیند نیروها صفر است؛ بنابراین شتاب جسم صفر خواهد بود."}
+]},
+{name:"🚀 منطقه ۲: پرواز فضایی",questions:[
+{topic:"نیروی خالص",q:"دو نیرو، یکی ۱۲ نیوتون به راست و دیگری ۷ نیوتون به چپ، به جسم وارد می‌شوند. نیروی خالص چقدر است؟",a:["۱۹ نیوتون به راست","۵ نیوتون به راست","۵ نیوتون به چپ","صفر"],c:1,e:"دو نیرو خلاف جهت‌اند؛ پس اندازه‌ها را کم می‌کنیم: ۱۲ − ۷ = ۵ نیوتون به راست."},
+{topic:"حرکت یکنواخت",q:"وقتی جسمی در مسیر مستقیم با سرعت ثابت حرکت می‌کند، برآیند نیروهای وارد بر آن چقدر است؟",a:["صفر","بیشتر از وزن","همیشه ۱۰ نیوتون","نامشخص و غیرصفر"],c:0,e:"سرعت ثابت یعنی شتاب صفر؛ پس طبق قانون دوم نیوتون، نیروی خالص صفر است."},
+{topic:"شتاب",q:"حرکت شتاب‌دار به چه حرکتی گفته می‌شود؟",a:["حرکتی با سرعت ثابت","حرکتی که سرعت آن تغییر می‌کند","حرکتی که همیشه کند می‌شود","حرکتی بدون نیرو"],c:1,e:"هرگاه سرعت متحرک از نظر اندازه یا جهت تغییر کند، حرکت شتاب‌دار است."},
+{topic:"عوامل شتاب",q:"اگر نیروی خالص ثابت بماند و جرم جسم بیشتر شود، شتاب آن چه تغییری می‌کند؟",a:["بیشتر می‌شود","کمتر می‌شود","تغییر نمی‌کند","صفر می‌شود"],c:1,e:"طبق رابطه a = F ÷ m، با نیروی ثابت، افزایش جرم باعث کاهش شتاب می‌شود."}
+]},
+{name:"🪐 منطقه ۳: سیاره نیوتون",questions:[
+{topic:"قانون دوم نیوتون",q:"به جسمی با جرم ۴ کیلوگرم، نیروی خالص ۲۰ نیوتون وارد می‌شود. شتاب جسم چقدر است؟",a:["۵ متر بر مجذور ثانیه","۸۰ متر بر مجذور ثانیه","۱۶ متر بر مجذور ثانیه","۲۴ متر بر مجذور ثانیه"],c:0,e:"از رابطه a = F ÷ m استفاده می‌کنیم: ۲۰ ÷ ۴ = ۵ متر بر مجذور ثانیه."},
+{topic:"جرم و وزن",q:"کدام عبارت درباره جرم و وزن درست است؟",a:["جرم و وزن هر دو نیرو هستند","جرم با تغییر سیاره تغییر می‌کند","وزن نیروی گرانشی وارد بر جسم است","یکای وزن کیلوگرم است"],c:2,e:"وزن نیروی گرانشی وارد بر جسم است و با نیوتون اندازه‌گیری می‌شود؛ جرم با کیلوگرم بیان می‌شود."},
+{topic:"محاسبه وزن",q:"جرم جسمی ۳ کیلوگرم است. اگر g زمین را ۱۰ نیوتون بر کیلوگرم بگیریم، وزن آن چقدر است؟",a:["۳ نیوتون","۱۳ نیوتون","۳۰ نیوتون","۰٫۳ نیوتون"],c:2,e:"وزن = جرم × شتاب گرانش؛ بنابراین ۳ × ۱۰ = ۳۰ نیوتون."},
+{topic:"قانون سوم نیوتون",q:"وقتی دست به دیوار نیرو وارد می‌کند، دیوار چه نیرویی وارد می‌کند؟",a:["نیرویی کوچک‌تر در همان جهت","نیرویی هم‌اندازه و در جهت مخالف","هیچ نیرویی وارد نمی‌کند","نیرویی بزرگ‌تر در همان جهت"],c:1,e:"طبق قانون سوم نیوتون، نیروهای کنش و واکنش هم‌اندازه و خلاف جهت‌اند و بر دو جسم متفاوت وارد می‌شوند."}
+]},
+{name:"🛞 منطقه ۴: مسیر اصطکاک",questions:[
+{topic:"اصطکاک",q:"نیروی اصطکاک معمولاً چه اثری بر حرکت نسبی دو سطح دارد؟",a:["با آن مخالفت می‌کند","همیشه سرعت را زیاد می‌کند","جرم را کم می‌کند","جهت گرانش را عوض می‌کند"],c:0,e:"اصطکاک در برابر حرکت نسبی یا تمایل به حرکت دو سطح مقاومت می‌کند."},
+{topic:"اصطکاک ایستایی",q:"جعبه‌ای را هل می‌دهیم، اما هنوز حرکت نمی‌کند. اصطکاکی که مانع شروع حرکت آن شده چیست؟",a:["اصطکاک جنبشی","اصطکاک ایستایی","نیروی وزن","نیروی مغناطیسی"],c:1,e:"اصطکاک ایستایی تا پیش از لغزش، در برابر شروع حرکت جسم مقاومت می‌کند."},
+{topic:"اصطکاک جنبشی",q:"کدام اصطکاک هنگام لغزیدن یک کتاب روی میز وجود دارد؟",a:["ایستایی","جنبشی","گرانشی","الکتریکی"],c:1,e:"وقتی دو سطح نسبت به هم می‌لغزند، اصطکاک جنبشی ایجاد می‌شود."},
+{topic:"عوامل اصطکاک",q:"کدام دو عامل بر مقدار اصطکاک در توضیح کتاب درسی اثر دارند؟",a:["رنگ و دمای جسم","جنس سطح تماس و وزن جسم","حجم و شفافیت جسم","سرعت نور و زمان"],c:1,e:"جنس سطوح و وزن جسم از عوامل مؤثر بر اصطکاک‌اند. در این مبحث، مساحت ظاهری تماس عامل تعیین‌کننده اصطکاک جنبشی دانسته نمی‌شود."}
+]}
+];
+
+let activeMission=0,index=0,score=0,right=0,answered=false;
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+
+function hideAll(){
+ ['home','play','finish'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+}
+function startAll(){
+ activeMission=-1;
+ const all=missions.flatMap(m=>m.questions);
+ launch(all,"🚀 مأموریت کامل نجات زمین");
+}
+function startMission(i){
+ activeMission=i;
+ launch(missions[i].questions,missions[i].name);
+}
+let questions=[],title="";
+function launch(qs,t){
+ questions=qs;title=t;index=0;score=0;right=0;answered=false;
+ hideAll();
+ document.getElementById('play').classList.remove('hidden');
+ render();
+}
+function render(){
+ const q=questions[index];answered=false;
+ document.getElementById('missionName').textContent=title;
+ document.getElementById('qCount').textContent=`سؤال ${fa(index+1)} از ${fa(questions.length)}`;
+ document.getElementById('score').textContent=fa(score);
+ document.getElementById('right').textContent=fa(right);
+ document.getElementById('bar').style.width=(index/questions.length*100)+'%';
+ document.getElementById('topic').textContent=q.topic;
+ document.getElementById('question').textContent=q.q;
+ const opts=document.getElementById('options');
+ opts.innerHTML='';
+ q.a.forEach((a,i)=>{
+  const b=document.createElement('button');
+  b.className='option';
+  b.textContent=(i+1)+') '+a;
+  b.onclick=()=>choose(i);
+  opts.appendChild(b);
+ });
+ const fb=document.getElementById('feedback');
+ fb.className='feedback';
+ fb.textContent='';
+ document.getElementById('next').disabled=true;
+ document.getElementById('next').textContent=index===questions.length-1?'دیدن نتیجه 🏆':'سؤال بعدی ←';
+}
+function choose(i){
+ if(answered)return;
+ answered=true;
+ const q=questions[index];
+ const buttons=[...document.querySelectorAll('.option')];
+ buttons.forEach((b,j)=>{
+  b.disabled=true;
+  if(j===q.c)b.classList.add('correct');
+  if(j===i&&i!==q.c)b.classList.add('wrong');
+ });
+ const ok=i===q.c;
+ if(ok){score+=5;right++}
+ document.getElementById('score').textContent=fa(score);
+ document.getElementById('right').textContent=fa(right);
+ const fb=document.getElementById('feedback');
+ fb.className='feedback show '+(ok?'good':'bad');
+ fb.innerHTML=(ok?'✅ <b>آفرین! پاسخ درست است.</b> ':'💡 <b>این بار درست نبود.</b> ')+q.e;
+ document.getElementById('next').disabled=false;
+}
+function nextQuestion(){
+ if(!answered)return;
+ if(index<questions.length-1){index++;render()}
+ else finish();
+}
+function finish(){
+ hideAll();
+ document.getElementById('finish').classList.remove('hidden');
+ const total=questions.length,pct=right/total;
+ document.getElementById('medal').textContent=pct===1?'🏆':pct>=.7?'🥇':pct>=.4?'🥈':'🧠';
+ document.getElementById('resultTitle').textContent=
+ pct===1?'فوق‌العاده بود، فرمانده!':
+ pct>=.7?'مأموریت با موفقیت انجام شد!':
+ pct>=.4?'پیشرفت خوبی داشتی!':'شروع خوبی بود؛ دوباره تلاش کن!';
+ document.getElementById('resultText').textContent=
+ `از ${fa(total)} سؤال، به ${fa(right)} سؤال پاسخ درست دادی. ${
+ pct<1?'پیشنهاد می‌کنیم توضیح پاسخ‌ها را مرور کنی و یک بار دیگر بازی کنی.':
+ 'تمام چالش‌ها را درست حل کردی؛ ایستگاه فضایی نجات پیدا کرد!'
+ }`;
+ document.getElementById('finalScore').textContent=fa(score);
+ document.getElementById('finalRight').textContent=fa(right);
+ document.getElementById('finalTotal').textContent=fa(total);
+ document.getElementById('bar').style.width='100%';
+}
+function retry(){
+ if(activeMission===-1)startAll();
+ else startMission(activeMission);
+}
+function goHome(){
+ hideAll();
+ document.getElementById('home').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
+  
